@@ -3,7 +3,7 @@
 # whoami-oidc-decoder
 
 **A whoami debug server that decodes the OIDC and JWT tokens your reverse proxy forwards.**<br>
-It echoes the request it received and shows the header and claims of every token in it.
+It echoes the request it received and shows the header and claims of tokens sent as header values.
 
 [![CI](https://github.com/BlackDark/whoami-oidc-decoder/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackDark/whoami-oidc-decoder/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BlackDark/whoami-oidc-decoder)](https://github.com/BlackDark/whoami-oidc-decoder/releases/latest)
@@ -18,7 +18,7 @@ It echoes the request it received and shows the header and claims of every token
 [traefik/whoami](https://github.com/traefik/whoami) shows which headers reach your app, but a forwarded ID token stays an unreadable string.
 
 - **Readable claims**: the JOSE header and every claim appear next to the request headers.
-- **Any header name**: tokens are found by shape, plain or as `Bearer <jwt>`.
+- **Any header name**: a header whose whole value is a JWT is decoded, plain or as `Bearer <jwt>`.
 - **Any proxy**: it only reads request headers, so it works behind any auth middleware.
 
 Decoding is unverified (no signature check) and for display only. Never use it to make authorization decisions.
