@@ -15,7 +15,6 @@ CI runs the same checks plus actionlint and strict Renovate validation. The requ
 Follows https://github.com/BlackDark/agent-presets/blob/main/stack/core.md.
 
 Deviations:
-- Releases keep GoReleaser's binary and image pipeline instead of migrating to release-please.
 - The GoReleaser snapshot remains a separate CI job because `mise run check` covers code only.
 
 ## Git
@@ -23,6 +22,8 @@ Deviations:
 - Conventional Commits, one topic per PR.
 - Squash unless commits need separate review.
 - Force-push only with `--force-with-lease` on own branches.
+- Releases come from release-please: merging its release PR tags and publishes. Close and reopen that PR to start CI. GoReleaser attaches the binaries and pushes the image.
+- Users get the binaries and the image. `refactor`, `docs`, `ci`, `test` and `chore` do not release.
 
 ## Boundaries
 
